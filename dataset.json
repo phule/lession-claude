@@ -1,0 +1,14 @@
+[
+  {
+    "task": "Write a Python function that extracts the AWS region from an S3 bucket ARN (e.g., 'arn:aws:s3:::my-bucket'). Return the region or 'us-east-1' if the ARN format doesn't contain explicit region information.",
+    "format":"python"
+  },
+  {
+    "task": "Write a regex pattern that matches valid AWS IAM user names. IAM user names must be between 1 and 64 characters, containing only alphanumeric characters and the following special characters: plus (+), equal (=), comma (,), period (.), at (@), hyphen (-).",
+    "format":"regex"
+  },
+  {
+    "task": "Write a JSON object that represents an AWS Lambda function environment variables configuration. Include at least 3 environment variables commonly used in AWS applications (e.g., database connection strings, API endpoints, feature flags).",
+    "format":"json"
+  }
+]

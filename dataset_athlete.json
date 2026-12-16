@@ -1,0 +1,47 @@
+[
+  {
+    "prompt_inputs": {
+      "height": "180",
+      "weight": "75",
+      "goal": "Build muscle mass",
+      "restrictions": "Vegetarian"
+    },
+    "solution_criteria": [
+      "Meal plan includes at least 1.6g protein per kg body weight daily",
+      "All meals are vegetarian with no meat or fish",
+      "Plan covers breakfast, lunch, dinner and 1-2 snacks",
+      "Caloric intake supports muscle building goals"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete"
+  },
+  {
+    "prompt_inputs": {
+      "height": "165",
+      "weight": "58",
+      "goal": "Improve endurance for running",
+      "restrictions": "Gluten-free"
+    },
+    "solution_criteria": [
+      "No gluten-containing grains or products included",
+      "Meals emphasize complex carbohydrates for sustained energy",
+      "Plan includes adequate hydration recommendations",
+      "Food choices support cardiovascular performance"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete"
+  },
+  {
+    "prompt_inputs": {
+      "height": "192",
+      "weight": "88",
+      "goal": "Reduce body fat while maintaining strength",
+      "restrictions": "Dairy-free and nut-free"
+    },
+    "solution_criteria": [
+      "No dairy products or nuts present in any meal",
+      "Protein intake supports lean muscle retention during fat loss",
+      "Caloric deficit appropriate for fat loss is maintained",
+      "Plan includes vegetables and whole grains for micronutrients"
+    ],
+    "task_description": "Write a compact, concise 1 day meal plan for a single athlete"
+  }
+]
