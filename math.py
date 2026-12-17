@@ -29,24 +29,24 @@ def chat(messages, system=None, temperature=1.0):
     return message.content[0].text
 # Start with an empty message list
 messages = []
-# add_user_message(messages, "How do I solve 5x + 2 = 3 for x?")
+add_user_message(messages, "How do I solve 5x + 2 = 3 for x?")
 # Without system prompt
-#answer = chat(messages)
-#print(answer)
+answer = chat(messages)
+print(answer)
 
-# system = """
-# You are a patient math tutor.
-# Do not directly answer a student's questions.
-# Guide them to a solution step by step.
-# """
+system = """
+You are a patient math tutor.
+Do not directly answer a student's questions.
+Guide them to a solution step by step.
+"""
 
-# answer = chat(messages, system=system)
+answer = chat(messages, system=system)
+print(answer)
+
+# add_user_message(messages, "What is the derivative of x^2?")
+# answer = chat(messages, temperature=0.0)
 # print(answer)
 
-add_user_message(messages, "What is the derivative of x^2?")
-answer = chat(messages, temperature=0.0)
-print(answer)
 
-
-answer = chat(messages, temperature=1.0)
-print(answer)
+# answer = chat(messages, temperature=1.0)
+# print(answer)
