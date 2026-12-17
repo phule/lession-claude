@@ -4,13 +4,13 @@
       "height": "180",
       "weight": "75",
       "goal": "Build muscle mass",
-      "restrictions": "Vegetarian"
+      "restrictions": "None"
     },
     "solution_criteria": [
-      "Meal plan includes at least 1.6g protein per kg body weight daily",
-      "All meals are vegetarian with no meat or fish",
-      "Plan covers breakfast, lunch, dinner and 1-2 snacks",
-      "Caloric intake supports muscle building goals"
+      "Plan includes at least 1.6g protein per kg body weight daily",
+      "Meal plan is organized by breakfast, lunch, dinner, and snacks",
+      "Total daily calories support muscle building for this athlete",
+      "Plan fits within one day with realistic meal times"
     ],
     "task_description": "Write a compact, concise 1 day meal plan for a single athlete"
   },
@@ -18,29 +18,29 @@
     "prompt_inputs": {
       "height": "165",
       "weight": "58",
-      "goal": "Improve endurance for running",
-      "restrictions": "Gluten-free"
+      "goal": "Improve endurance",
+      "restrictions": "Vegetarian"
     },
     "solution_criteria": [
-      "No gluten-containing grains or products included",
-      "Meals emphasize complex carbohydrates for sustained energy",
-      "Plan includes adequate hydration recommendations",
-      "Food choices support cardiovascular performance"
+      "All meals are vegetarian with no meat or fish products",
+      "Carbohydrates are emphasized for endurance performance",
+      "Plan includes sufficient calories for endurance training",
+      "Meals are listed with approximate times throughout the day"
     ],
     "task_description": "Write a compact, concise 1 day meal plan for a single athlete"
   },
   {
     "prompt_inputs": {
-      "height": "192",
-      "weight": "88",
-      "goal": "Reduce body fat while maintaining strength",
-      "restrictions": "Dairy-free and nut-free"
+      "height": "188",
+      "weight": "92",
+      "goal": "Weight loss",
+      "restrictions": "Gluten-free, Dairy-free"
     },
     "solution_criteria": [
-      "No dairy products or nuts present in any meal",
-      "Protein intake supports lean muscle retention during fat loss",
-      "Caloric deficit appropriate for fat loss is maintained",
-      "Plan includes vegetables and whole grains for micronutrients"
+      "No gluten or dairy products appear in any meal",
+      "Caloric deficit is appropriate for safe weight loss",
+      "Plan includes adequate protein to preserve muscle during weight loss",
+      "Meals are specific with portion sizes or quantities listed"
     ],
     "task_description": "Write a compact, concise 1 day meal plan for a single athlete"
   }

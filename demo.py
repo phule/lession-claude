@@ -61,22 +61,22 @@ class PromptEvaluator:
             "solution_criteria": ["Short, checkable criterion", "..."]
         }]
         prompt = f"""
-Generate an evaluation dataset for this task:
+        Generate an evaluation dataset for this task:
 
-{task_description}
+        {task_description}
 
-Each test case needs realistic values for these inputs:
-{spec_lines}
+        Each test case needs realistic values for these inputs:
+        {spec_lines}
 
-and 2-4 short "solution_criteria" that a good answer must meet.
+        and 2-4 short "solution_criteria" that a good answer must meet.
 
-Return a JSON array in this shape:
-{json.dumps(example, indent=2)}
+        Return a JSON array in this shape:
+        {json.dumps(example, indent=2)}
 
-Rules: valid JSON only, never use double quote characters or backslashes
-inside strings, make the cases different from each other.
-Please generate {num_cases} test cases.
-"""
+        Rules: valid JSON only, never use double quote characters or backslashes
+        inside strings, make the cases different from each other.
+        Please generate {num_cases} test cases.
+        """
 
         def check(data):
             if not isinstance(data, list) or not data:
@@ -99,27 +99,27 @@ Please generate {num_cases} test cases.
             criteria += "\n" + extra_criteria.strip()
         inputs = json.dumps(test_case["prompt_inputs"], indent=2)
         eval_prompt = f"""
-You are an expert reviewer. Evaluate this AI-generated solution.
+        You are an expert reviewer. Evaluate this AI-generated solution.
 
-Task: {test_case.get("task_description", "")}
-Inputs given to the AI:
-{inputs}
+        Task: {test_case.get("task_description", "")}
+        Inputs given to the AI:
+        {inputs}
 
-Criteria the solution should meet:
-{criteria}
+        Criteria the solution should meet:
+        {criteria}
 
-Solution:
-{output}
+        Solution:
+        {output}
 
-Provide your evaluation as a JSON object with:
-- "strengths": An array of 1-3 key strengths
-- "weaknesses": An array of 1-3 key areas for improvement
-- "reasoning": A concise explanation of your assessment
-- "score": A number between 1-10
+        Provide your evaluation as a JSON object with:
+        - "strengths": An array of 1-3 key strengths
+        - "weaknesses": An array of 1-3 key areas for improvement
+        - "reasoning": A concise explanation of your assessment
+        - "score": A number between 1-10
 
-Output rules: return valid JSON only. Inside strings, never use double
-quote characters or backslashes.
-"""
+        Output rules: return valid JSON only. Inside strings, never use double
+        quote characters or backslashes.
+        """
         return ask_json(eval_prompt, check=lambda d: d["score"])
 
     def run_test_case(self, run_prompt, test_case, extra_criteria=None):
