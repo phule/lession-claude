@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "from": "John Smith",
+    "subject": "App crash on payment",
+    "body": "Hi team, the app crashed twice when I tried to pay. I lost my cart. Really frustrating. Please fix urgently."
+  },
+  {
+    "id": 2,
+    "from": "Sarah",
+    "subject": "Dark mode?",
+    "body": "Hey, just wondering if you have plans for dark mode? Would be nice to have."
+  },
+  {
+    "id": 3,
+    "from": "Acme Inc",
+    "subject": "Invoice question",
+    "body": "We received invoice #4523 but the amount seems wrong. Should be $1200 not $1500. Can you check?"
+  },
+  {
+    "id": 4,
+    "from": "Mark",
+    "subject": "Hello",
+    "body": "Can you call me back? My number is 555-0123."
+  },
+  {
+    "id": 5,
+    "from": "casino@spam.ru",
+    "subject": "You won $1000000",
+    "body": "Click here to claim your prize..."
+  }
+]

@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8"><title>Writer Assistant</title>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto">
+<h3>Writer Assistant</h3>
+<pre id="log" style="white-space:pre-wrap;background:#f5f5f5;padding:1rem;min-height:200px"></pre>
+<form id="f"><input id="m" style="width:80%" placeholder="Nhập tin nhắn..." autofocus>
+<button>Gửi</button></form>
+<script>
+const log = document.getElementById("log");
+const ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws" + location.search);
+ws.onmessage = (e) => {
+  const d = JSON.parse(e.data);
+  if (d.type === "text") log.textContent += d.text;
+  else if (d.type === "done") log.textContent += d.truncated ? "\n[bị cắt cụt]\n\n" : "\n\n";
+  else if (d.type === "error") log.textContent += "\n[lỗi] " + d.message + "\n\n";
+};
+ws.onclose = () => log.textContent += "\n[đã đóng kết nối]";
+document.getElementById("f").onsubmit = (e) => {
+  e.preventDefault();
+  const m = document.getElementById("m");
+  if (!m.value.trim()) return;
+  log.textContent += "You: " + m.value + "\nAssistant: ";
+  ws.send(JSON.stringify({message: m.value}));
+  m.value = "";
+};
+</script>
