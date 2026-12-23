@@ -1,0 +1,11 @@
+NGUYEN VAN AN
+Email: an.nguyen@example.com | Phone: 0900 000 001
+
+Backend Developer tại Công ty ABC (2020 - nay)
+- Xây dựng API bằng Python, FastAPI, PostgreSQL
+- Triển khai Docker, CI/CD trên AWS
+
+Backend Developer tại StartupXYZ (2018 - 2020)
+- Làm việc với Django, Redis
+
+Kỹ năng: Python, FastAPI, Django, PostgreSQL, Redis, Docker, AWS

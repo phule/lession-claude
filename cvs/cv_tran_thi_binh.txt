@@ -1,0 +1,8 @@
+Trần Thị Bình
+binh.tran@example.com
+
+Senior Data Analyst - Công ty Dữ liệu Việt (từ 2017)
+Data Analyst - Ngân hàng DEF (2014 - 2017)
+
+Kinh nghiệm hơn 10 năm phân tích dữ liệu, xây dựng dashboard và báo cáo.
+Công cụ: SQL, Python, Power BI, Excel, Tableau
