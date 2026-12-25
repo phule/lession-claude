@@ -23,6 +23,24 @@ from datetime import datetime, timedelta
 import calendar
 # json: dùng để in tham số của công cụ cho dễ đọc.
 import json
+# Callable: kiểu của một hàm (dùng để ghi chú kiểu cho TOOL_FUNCTIONS).
+from typing import Callable
+
+
+# ---------------------------------------------------------------------------
+# SỔ ĐĂNG KÝ CÔNG CỤ
+# TOOL_FUNCTIONS: tên công cụ -> hàm thật. Gắn @register_tool("tên") lên một hàm
+# là hàm đó tự được ghi vào sổ, khỏi phải viết thêm chuỗi if/elif.
+# ---------------------------------------------------------------------------
+TOOL_FUNCTIONS: dict[str, Callable] = {}
+
+
+def register_tool(name: str):
+    """Decorator: đăng ký hàm vào TOOL_FUNCTIONS dưới tên `name`."""
+    def decorator(func):
+        TOOL_FUNCTIONS[name] = func
+        return func
+    return decorator
 
 
 # ---------------------------------------------------------------------------
@@ -30,6 +48,7 @@ import json
 # Đây là hàm Python bình thường. Claude KHÔNG tự chạy nó;
 # Claude chỉ đề nghị, còn code của ta mới là bên chạy hàm.
 # ---------------------------------------------------------------------------
+@register_tool("get_current_datetime")
 def get_current_datetime(date_format="%Y-%m-%d %H:%M:%S"):
     # date_format là chuỗi định dạng strftime, ví dụ "%H:%M:%S" -> "17:47:37".
     # Nếu chuỗi rỗng thì báo lỗi, đúng như mô tả trong schema bên dưới.
@@ -81,6 +100,7 @@ get_current_datetime_schema = ToolParam({
 # CÔNG CỤ THỨ HAI: add_duration_to_datetime (cộng một khoảng thời gian vào ngày giờ)
 # Cần công cụ này để trả lời những câu như "103 ngày nữa là thứ mấy?".
 # ---------------------------------------------------------------------------
+@register_tool("add_duration_to_datetime")
 def add_duration_to_datetime(datetime_str, duration=0, unit="days", input_format="%Y-%m-%d"):
     """Cộng (hoặc trừ, nếu duration âm) một khoảng thời gian vào một ngày giờ."""
     # strptime: đọc chuỗi ngày giờ theo input_format thành đối tượng datetime.
@@ -144,6 +164,7 @@ add_duration_to_datetime_schema = ToolParam({
 # CÔNG CỤ THỨ BA: set_reminder (đặt lời nhắc)
 # Ở đây chỉ IN ra màn hình để minh họa; ứng dụng thật sẽ lưu vào lịch/cơ sở dữ liệu.
 # ---------------------------------------------------------------------------
+@register_tool("set_reminder")
 def set_reminder(content, timestamp):
     """Đặt một lời nhắc với nội dung `content` vào thời điểm `timestamp`."""
     print(
@@ -255,136 +276,110 @@ def text_from_message(message):
 
 # ---------------------------------------------------------------------------
 # PHẦN 4: CHẠY CÔNG CỤ
+# Tra tên công cụ trong TOOL_FUNCTIONS (đã được @register_tool điền sẵn).
 # ---------------------------------------------------------------------------
-def run_tool(tool_name, tool_input):
-    """Chạy MỘT công cụ theo tên, với tham số do Claude chọn. Trả về kết quả (chuỗi)."""
-    if tool_name == "get_current_datetime":
-        # Dấu ** "bung" dict tham số thành tham số có tên khi gọi hàm.
-        return get_current_datetime(**tool_input)
-    if tool_name == "add_duration_to_datetime":
-        return add_duration_to_datetime(**tool_input)
-    if tool_name == "set_reminder":
-        return set_reminder(**tool_input)
-    # Tên công cụ không có trong danh sách: báo lỗi để Claude biết.
-    raise ValueError(f"Unknown tool: {tool_name}")
+def run_tool(name: str, input_data: dict) -> str:
+    """Chạy MỘT công cụ theo tên, với tham số do Claude chọn."""
+    if name not in TOOL_FUNCTIONS:
+        raise ValueError(f"Unknown tool: {name}")
+    # Dấu ** "bung" dict tham số thành tham số có tên khi gọi hàm.
+    return TOOL_FUNCTIONS[name](**input_data)
 
 
-def run_tools(message):
-    """Chạy TẤT CẢ công cụ mà Claude đề nghị trong một Message.
-
-    Trả về danh sách các khối tool_result, sẵn sàng gửi lại cho Claude.
-    """
-    # Chỉ lấy các khối yêu cầu gọi công cụ (bỏ qua khối text).
-    tool_requests = [block for block in message.content if block.type == "tool_use"]
-    tool_result_blocks = []
-
-    for tool_request in tool_requests:
+def run_tools_for_response(response) -> list:
+    """Chạy TẤT CẢ công cụ Claude đề nghị, trả về danh sách khối tool_result."""
+    tool_uses = [b for b in response.content if b.type == "tool_use"]
+    results = []
+    for tu in tool_uses:
         try:
-            tool_output = run_tool(tool_request.name, tool_request.input)
-            tool_result_block = {
+            output = run_tool(tu.name, tu.input)
+            results.append({
                 "type": "tool_result",
-                "tool_use_id": tool_request.id,   # phải KHỚP id của khối tool_use
-                "content": str(tool_output),      # kết quả thật, ví dụ "17:47:37"
-                "is_error": False,
-            }
+                "tool_use_id": tu.id,   # phải KHỚP id của khối tool_use
+                # dict/list thì đổi sang JSON, còn lại đổi sang chuỗi.
+                "content": str(output) if not isinstance(output, (dict, list)) else json.dumps(output),
+                "is_error": False
+            })
         except Exception as e:
-            # Công cụ lỗi thì KHÔNG làm sập chương trình: báo lỗi lại cho Claude,
-            # Claude đọc lỗi rồi thường tự thử lại với tham số khác.
-            tool_result_block = {
+            # Công cụ lỗi thì KHÔNG làm sập chương trình: báo lỗi lại cho Claude.
+            results.append({
                 "type": "tool_result",
-                "tool_use_id": tool_request.id,
-                "content": f"Error: {e}",
-                "is_error": True,
-            }
-        tool_result_blocks.append(tool_result_block)
-
-    return tool_result_blocks
+                "tool_use_id": tu.id,
+                "content": f"Error: {str(e)}",
+                "is_error": True
+            })
+    return results
 
 
 # ---------------------------------------------------------------------------
 # PHẦN 5: VÒNG HỘI THOẠI
 # Lặp lại cho đến khi Claude không đề nghị gọi công cụ nữa.
 # ---------------------------------------------------------------------------
-def run_conversation(messages):
-    while True:
-        # Gọi Claude với lịch sử hiện tại và danh sách công cụ.
-        response = chat(messages, tools=tools)
+def run_conversation(
+    initial_user_msg: str,
+    tools: list,
+    system: str = None,
+    max_turns: int = 10,
+    verbose: bool = True
+) -> tuple[str, list]:
+    """Chạy hội thoại nhiều lượt có dùng công cụ.
 
+    Trả về: (câu trả lời cuối, lịch sử messages)
+    """
+    messages = []
+    add_user_message(messages, initial_user_msg)
+
+    for turn in range(max_turns):
+        if verbose:
+            print(f"\n--- Turn {turn + 1} ---")
+
+        response = chat(messages, tools=tools, system=system)
         # Luôn lưu lượt nói của Claude (có thể chứa khối tool_use).
         add_assistant_message(messages, response)
 
-        # Nếu Claude không đề nghị gọi công cụ thì đây là câu trả lời cuối.
-        if response.stop_reason != "tool_use":
-            break
+        # In phần chữ (nếu có).
+        text = text_from_message(response)
+        if verbose and text:
+            print(f"Claude: {text}")
 
-        # Ngược lại: chạy công cụ, gửi kết quả lại (role = "user") rồi lặp tiếp.
-        tool_result_blocks = run_tools(response)
-        add_user_message(messages, tool_result_blocks)
+        # Claude trả lời xong: đây là câu trả lời cuối.
+        if response.stop_reason == "end_turn":
+            if verbose:
+                print(f"✓ Done after {turn + 1} turns")
+            return text, messages
 
-    return messages
+        # Claude đề nghị gọi công cụ: ta chạy rồi gửi kết quả lại (role = "user").
+        if response.stop_reason == "tool_use":
+            tool_uses = [b for b in response.content if b.type == "tool_use"]
+            for tu in tool_uses:
+                if verbose:
+                    print(f"→ Tool: {tu.name}({json.dumps(tu.input)})")
 
+            results = run_tools_for_response(response)
+            add_user_message(messages, results)
 
-# ---------------------------------------------------------------------------
-# PHẦN 6: IN HỘI THOẠI CHO DỄ ĐỌC
-# ---------------------------------------------------------------------------
-def short_id(tool_id):
-    """Rút gọn id dài, ví dụ 'toolu_01ABC...XYZ' -> 'toolu_...WXYZ'."""
-    return "toolu_..." + tool_id[-4:]
-
-
-def print_conversation(messages):
-    """In từng lượt của hội thoại: ai nói, và mỗi khối nội dung là gì."""
-    print("=" * 70)
-    print(f"HỘI THOẠI ({len(messages)} lượt)")
-    print("=" * 70)
-
-    for i, message in enumerate(messages):
-        print(f"\n[{i}] {message['role'].upper()}")
-        content = message["content"]
-
-        # content có thể là một chuỗi đơn giản...
-        if isinstance(content, str):
-            print(f"    text        : {content}")
+            for r in results:
+                icon = "✗" if r["is_error"] else "✓"
+                if verbose:
+                    print(f"  {icon} Result: {r['content'][:100]}")
             continue
 
-        # ...hoặc một danh sách các khối. Khối do API trả về là đối tượng
-        # (TextBlock, ToolUseBlock), còn khối do ta tự tạo là dict (tool_result).
-        for block in content:
-            kind = block["type"] if isinstance(block, dict) else block.type
+        # Các stop_reason khác (ví dụ max_tokens) là bất thường.
+        raise RuntimeError(f"Unexpected stop_reason: {response.stop_reason}")
 
-            if kind == "text":
-                print(f"    text        : {block.text}")
-            elif kind == "tool_use":
-                print(f"    tool_use    : {block.name}  ({short_id(block.id)})")
-                print(f"      input     : {json.dumps(block.input, ensure_ascii=False)}")
-            elif kind == "tool_result":
-                status = "LỖI" if block["is_error"] else "OK"
-                print(f"    tool_result : [{status}]  ({short_id(block['tool_use_id'])})")
-                print(f"      content   : {block['content']}")
+    raise RuntimeError(f"Exceeded max_turns={max_turns}. Possible loop.")
 
 
 # ---------------------------------------------------------------------------
-# PHẦN 7: CHẠY THỬ
+# PHẦN 6: CHẠY THỬ
 # ---------------------------------------------------------------------------
-# Câu hỏi CẦN công cụ: Claude sẽ đề nghị gọi công cụ (có thể gọi nhiều lần).
-messages = []
-# Câu hỏi chỉ cần 1 công cụ (get_current_datetime):
-# add_user_message(messages, "What is the exact time, formatted as HH:MM:SS?")
-# Câu hỏi cần 2 công cụ nối tiếp (get_current_datetime rồi add_duration_to_datetime):
-# add_user_message(messages, "What day is 103 days from today?")
-# Câu hỏi cần add_duration_to_datetime rồi set_reminder:
-add_user_message(
-    messages,
-    "Set a reminder for my doctor's appointment. It's 177 days after today."
-)
-run_conversation(messages)
+if __name__ == "__main__":
+    # Ví dụ 1: ngày cố định, chỉ cần add_duration_to_datetime rồi set_reminder.
+    # question = "Set a reminder for my doctor's appointment, which is 177 days after Jan 1st, 2050."
+    # Ví dụ 2: "3 giờ nữa" tính từ BÂY GIỜ, nên Claude phải gọi
+    # get_current_datetime -> add_duration_to_datetime -> set_reminder.
+    question = "Remind me to call mom in 3 hours"
 
-# In toàn bộ hội thoại theo từng lượt, có cấu trúc.
-print_conversation(messages)
+    final_text, history = run_conversation(question, tools=tools)
 
-# Câu trả lời cuối nằm ở lượt cuối cùng của lịch sử; chỉ lấy các khối text.
-final_blocks = messages[-1]["content"]
-print("\n" + "=" * 70)
-print("CÂU TRẢ LỜI CUỐI")
-print("=" * 70)
-print("\n".join(block.text for block in final_blocks if block.type == "text"))
+    print(f"\n=== Final answer ===\n{final_text}")
