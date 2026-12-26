@@ -1,0 +1,73 @@
+# Bảng đổi tên
+
+`b6_XX` = bài 6.XX trong khoá.
+
+| Tên mới | Tên cũ |
+|---|---|
+| b6_06_first_request.ipynb | 003.ipynb |
+| b6_07_muti-turn-conversation.ipynb | muti-turn-conversation.ipynb |
+| b6_08_chat.ipynb | chat.ipynb |
+| b6_08_chat.py | chat.py |
+| b6_08_travel_assian.ipynb | travel_assian.ipynb |
+| b6_08_travel_assian.py | travel_assian.py |
+| b6_09_streaming.py | streaming.py |
+| b6_09_writer_page.html | writer_page.html |
+| b6_09_writer_server.py | writer_server.py |
+| b6_10_hr_chatbot.py | hr_chatbot.py |
+| b6_10_math_tutor.py | math.py |
+| b6_10_writer_assistant.py | writer_assistant.py |
+| b6_11_bot_doi_tra.py | bot_doi_tra.py |
+| b6_11_interview_generator.py | interview_generator.py |
+| b6_11_production_description.py | production_description.py |
+| b6_11_system_classifier.py | system_classifier.py |
+| b6_11_test_cases.json | test_cases.json |
+| b6_11_test_interview_prompt.py | test_interview_prompt.py |
+| b6_12_temperature.ipynb | 010.ipynb |
+| b6_12_temperature_ask.ipynb | 006.ipynb |
+| b6_15_classify_tweets.ipynb | classify_tweets.ipynb |
+| b6_15_cv_data.xlsx | cv_data.xlsx |
+| b6_15_cv_data_xml.xlsx | cv_data_xml.xlsx |
+| b6_15_filter_cv.ipynb | filter_cv.ipynb |
+| b6_15_filter_cv.py | filter_cv.py |
+| b6_15_filter_cv_xml.ipynb | filter_cv_xml.ipynb |
+| b6_15_recipe-extractor.ipynb | recipe-extractor.ipynb |
+| b6_15_sql_generator.ipynb | sql_generator.ipynb |
+| b6_15_sql_generator_v2.ipynb | sql_generator_v2.ipynb |
+| b6_17_specific_prompt.ipynb | 004.ipynb |
+| b6_18_ticket_classifier.py | ticket_classifier.py |
+| b6_19_contract_extractor.py | contract_extractor.py |
+| b6_19_sample_contract.txt | sample_contract.txt |
+| b6_20_code_reviewer.py | code_reviewer.py |
+| b6_20_draft_email.py | draft_email.py |
+| b6_20_prompts.py | prompts.py |
+| b6_20_resume_screener.py | resume_screener.py |
+| b6_22_bot-doi-tra-hang.ipynb | bot-doi-tra-hang.ipynb |
+| b6_23_eval_dataset.json | eval_dataset.json |
+| b6_23_eval_pipeline.ipynb | eval_pipeline.ipynb |
+| b6_24_dataset.json | dataset.json |
+| b6_24_dataset.py | dataset.py |
+| b6_24_results.json | results.json |
+| b6_28_dataset_athlete.json | dataset_athlete.json |
+| b6_28_demo.py | demo.py |
+| b6_28_results_athlete.json | results_athlete.json |
+| b6_31_dat_lich.py | 6_31_dat_lich.py |
+| b6_31_generate_schema.py | 6_31_generate_schema.py |
+| b6_31_get_price.py | 6_31_get_price.py |
+| b6_36_joke_weather_translate.ipynb | 011_joke_weather_translate.ipynb |
+| b6_36_remind_at_3pm.py | remind_at_3pm.py |
+| b6_36_remind_call_mom.log | remind_call_mom.log |
+| b6_36_remind_call_mom.py | remind_call_mom.py |
+| b6_36_tool.ipynb | 001_tool.ipynb |
+| b6_36_tool.py | 001_tool.py |
+| b6_37_tool_use_chuan.ipynb | 014_tool_use_chuan.ipynb |
+| b6_37_tools.py | 6_37_tools.py |
+| b6_38_fine_grained_streaming.py | 013_fine_grained_streaming.py |
+| b6_38_tool.py | 002_tool.py |
+| b6_38_tool_v2.py | 002_tool_v2.py |
+| b6_39_text_editor.ipynb | 005_text_editor.ipynb |
+| b6_41_thinking_budget.py | 012_thinking_budget.py |
+| b6_41_thinking_demo.py | thinking_demo.py |
+| b6_41_thinking_multi_turn.py | thinking_multi_turn.py |
+| bai-tap/b6_37_tool_registry/b6_37_tool_registry.ipynb | bai-tap/02_tool_registry/tool_registry.ipynb |
+| bai-tap/b6_39_text_editor/b6_39_text_editor.ipynb | bai-tap/01_text_editor/text_editor.ipynb |
+| bai-tap/b6_42_image/b6_42_image_demo.py | bai-tap/03_image/image_demo.py |
